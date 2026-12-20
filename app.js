@@ -78,7 +78,7 @@ function applyLang() {
 $("#langBtn").onclick = () => { lang = lang === "he" ? "en" : "he"; localStorage.setItem("eyescan-lang", lang); applyLang(); };
 
 // Accessibility
-$("#a11yBtn").onclick = () => { const p = $("#a11yPanel"); p.hidden = !p.hidden; };
+$("#a11yBtn").onclick = () => { const p = $("#a11yPanel"); p.hidden = !p.hidden; $("#a11yBtn").setAttribute("aria-expanded", String(!p.hidden)); };
 $("#fontBtn").onclick = () => document.body.classList.toggle("big-text");
 $("#contrastBtn").onclick = () => document.body.classList.toggle("contrast");
 $("#motionBtn").onclick = () => document.body.classList.toggle("no-motion");

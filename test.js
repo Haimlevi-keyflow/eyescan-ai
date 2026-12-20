@@ -56,5 +56,12 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
     assert.strictEqual(man.short_name, "EyeScan AI");
   } finally { srv.kill(); }
 
+  const css = read("styles.css"), pwa = read("pwa.js");
+  assert(css.includes("[hidden]{display:none!important}"), "hidden wins over display grid/flex");
+  assert(html.includes('id="installSheet" class="sheet" hidden'), "install sheet hidden on load");
+  assert(html.includes('id="a11yPanel" class="a11y-panel" hidden'), "a11y panel hidden on load");
+  assert(pwa.includes('sheet.hidden=true') && pwa.includes('"Escape"'), "sheet starts hidden + Escape closes");
+  assert(css.includes("100dvh") && css.includes("overflow-y:auto"), "sheet fits mobile + scrolls");
+
   console.log("EyeScan AI tests: ALL PASS");
 })().catch(e => { console.error(e); process.exit(1); });
