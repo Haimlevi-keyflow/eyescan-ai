@@ -67,5 +67,8 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
   assert(html.includes("hero-eyes")&&html.includes("זוג עיניים"),"eyes caption he");
   assert(app.includes("A pair of eyes"),"eyes caption en");
   assert(css.includes(".hero-eyes{order:-1"),"eyes above fold mobile");
+  assert(css.includes("overflow-x:hidden"),"no horizontal overflow");
+  assert(css.includes(".hero{display:flex;flex-direction:column"),"hero stacked eyes on top");
+  assert(css.includes("table{min-width:0"),"plans table fits mobile");
   console.log("EyeScan AI tests: ALL PASS");
 })().catch(e => { console.error(e); process.exit(1); });
