@@ -5,7 +5,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 const I18N = {
 he:{skip:"דלג לתוכן",slogan:"העיניים שלך. במבט חדש.",a11y:"נגישות",install:"📲 התקנת האפליקציה",bigText:"טקסט גדול",contrast:"ניגודיות גבוהה",motion:"פחות תנועה",
-heroTitle:"העיניים שלך. במבט חדש.",heroSub:"צלמו את העין, קבלו בדיקה חזותית מפורטת על המכשיר, והשוו לאורך זמן — חודש אחרי חודש.",startScan:"👁️ התחילו בדיקת עין",seePlans:"השוואת מסלולים",
+heroTitle:"העיניים שלך. במבט חדש.",eyesCaption:"זוג עיניים — במבט חדש 👁️👁️",heroSub:"צלמו את העין, קבלו בדיקה חזותית מפורטת על המכשיר, והשוו לאורך זמן — חודש אחרי חודש.",startScan:"👁️ התחילו בדיקת עין",seePlans:"השוואת מסלולים",
 disclaimer:"⚠️ בדיקה חזותית בלבד על המכשיר — לא אבחון רפואי ולא תחליף לרופא עיניים. בכאב, שינוי ראייה או אדמומיות חזקה פנו לרופא.",
 registerTitle:"הרשמה לפני תוצאות",registerSub:"כדי לשמור את תמונות העיניים וההשוואה לאורך זמן, נרשמים פעם אחת. הנתונים נשמרים במכשיר הזה בלבד בגרסת ההדגמה.",
 fullName:"שם מלא",email:"אימייל",phone:"טלפון",password:"סיסמה",registerBtn:"הרשמה והמשך",ownerBtn:"👑 כניסת בעלים — גישה מלאה (הדגמה)",
@@ -26,7 +26,7 @@ light:"אור ותאורה",redness:"אדמומיות נראית",sharp:"חדו�
 lightGood:"התאורה טובה לבדיקה חזותית.",lightBad:"התאורה חלשה/חזקה מדי — נסו אור יום רך.",redLow:"לא נראית אדמומיות בולטת בתמונה.",redHigh:"נראית אדמומיות בולטת — אם יש כאב/גירוי/שינוי ראייה, פנו לרופא עיניים.",sharpGood:"התמונה חדה וברורה.",sharpBad:"התמונה מטושטשת — קרבו, יצבו וצלמו שוב.",
 compareDiff:"הפרשים (חדש פחות ישן):",selectTwo:"בחרו שתי בדיקות להשוואה."},
 en:{skip:"Skip to content",slogan:"Your eyes. In a new light.",a11y:"Accessibility",install:"📲 Install the app",bigText:"Large text",contrast:"High contrast",motion:"Less motion",
-heroTitle:"Your eyes. In a new light.",heroSub:"Photograph your eye, get a detailed on-device visual check, and compare over time — month after month.",startScan:"👁️ Start eye check",seePlans:"Compare plans",
+heroTitle:"Your eyes. In a new light.",eyesCaption:"A pair of eyes — in a new light 👁️👁️",heroSub:"Photograph your eye, get a detailed on-device visual check, and compare over time — month after month.",startScan:"👁️ Start eye check",seePlans:"Compare plans",
 disclaimer:"⚠️ On-device visual check only — not a medical diagnosis and not a substitute for an eye doctor. With pain, vision change or strong redness, see a doctor.",
 registerTitle:"Register before results",registerSub:"Register once to save eye photos and compare over time. In this demo data stays on this device only.",
 fullName:"Full name",email:"Email",phone:"Phone",password:"Password",registerBtn:"Register & continue",ownerBtn:"👑 Owner access — full access (demo)",

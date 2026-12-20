@@ -63,5 +63,9 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
   assert(pwa.includes('sheet.hidden=true') && pwa.includes('"Escape"'), "sheet starts hidden + Escape closes");
   assert(css.includes("100dvh") && css.includes("overflow-y:auto"), "sheet fits mobile + scrolls");
 
+  assert((html.match(/<use href="#realEye"/g)||[]).length===2,"pair of eyes hero");
+  assert(html.includes("hero-eyes")&&html.includes("זוג עיניים"),"eyes caption he");
+  assert(app.includes("A pair of eyes"),"eyes caption en");
+  assert(css.includes(".hero-eyes{order:-1"),"eyes above fold mobile");
   console.log("EyeScan AI tests: ALL PASS");
 })().catch(e => { console.error(e); process.exit(1); });
