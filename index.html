@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EyeScan AI™ — העיניים שלך. במבט חדש.</title>
+<meta name="description" content="EyeScan AI — בדיקה חזותית של העיניים, צילום, השוואה לאורך זמן. לא אבחון רפואי.">
+<meta name="theme-color" content="#072f5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EyeScan AI">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">דלג לתוכן</a>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo-eye" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 30 Q50 -12 95 30 Q50 72 5 30Z" fill="#fff"/><circle cx="50" cy="30" r="17" fill="#00b4c8"/><circle cx="50" cy="30" r="8" fill="#072f5f"/><circle cx="56" cy="24" r="3.5" fill="#fff"/></svg>
+    <div><strong>EyeScan AI™</strong><small data-i18n="slogan">העיניים שלך. במבט חדש.</small></div>
+  </div>
+  <nav class="top-actions" aria-label="main">
+    <button id="langBtn" class="chip" type="button">English</button>
+    <button id="a11yBtn" class="chip" type="button" data-i18n="a11y">נגישות</button>
+    <button id="installBtn" class="chip gold" type="button" data-i18n="install">📲 התקנת האפליקציה</button>
+  </nav>
+</header>
+
+<div id="a11yPanel" class="a11y-panel" hidden>
+  <button id="fontBtn" type="button" data-i18n="bigText">טקסט גדול</button>
+  <button id="contrastBtn" type="button" data-i18n="contrast">ניגודיות גבוהה</button>
+  <button id="motionBtn" type="button" data-i18n="motion">פחות תנועה</button>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">MEDICAL LUXURY · EYES ONLY</p>
+      <h1 data-i18n="heroTitle">העיניים שלך. במבט חדש.</h1>
+      <p data-i18n="heroSub">צלמו את העין, קבלו בדיקה חזותית מפורטת על המכשיר, והשוו לאורך זמן — חודש אחרי חודש.</p>
+      <div class="hero-btns">
+        <a class="btn primary big" href="#capture" data-i18n="startScan">👁️ התחילו בדיקת עין</a>
+        <a class="btn ghost big" href="#plans" data-i18n="seePlans">השוואת מסלולים</a>
+      </div>
+      <p class="disclaimer" role="note" data-i18n="disclaimer">⚠️ בדיקה חזותית בלבד על המכשיר — לא אבחון רפואי ולא תחליף לרופא עיניים. בכאב, שינוי ראייה או אדמומיות חזקה פנו לרופא.</p>
+    </div>
+    <div class="hero-eye" aria-hidden="true">
+      <svg viewBox="0 0 320 200"><defs><radialGradient id="iris" cx="42%" cy="38%"><stop offset="0%" stop-color="#7ff3ff"/><stop offset="45%" stop-color="#00b4c8"/><stop offset="80%" stop-color="#0a5aa0"/><stop offset="100%" stop-color="#072f5f"/></radialGradient></defs>
+      <path d="M10 100 Q160 -40 310 100 Q160 240 10 100Z" fill="#fff"/>
+      <circle cx="160" cy="100" r="62" fill="url(#iris)"/>
+      <circle cx="160" cy="100" r="27" fill="#04182e"/>
+      <circle cx="182" cy="78" r="11" fill="#fff" opacity=".95"/>
+      <circle cx="138" cy="122" r="5" fill="#fff" opacity=".7"/>
+      <path d="M10 100 Q160 -40 310 100" fill="none" stroke="#d4af37" stroke-width="5"/></svg>
+    </div>
+  </section>
+
+  <div id="reminderBanner" class="banner" hidden></div>
+
+  <section id="register" class="card">
+    <h2 data-i18n="registerTitle">הרשמה לפני תוצאות</h2>
+    <p data-i18n="registerSub">כדי לשמור את תמונות העיניים וההשוואה לאורך זמן, נרשמים פעם אחת. הנתונים נשמרים במכשיר הזה בלבד בגרסת ההדגמה.</p>
+    <form id="regForm">
+      <label><span data-i18n="fullName">שם מלא</span><input id="regName" required autocomplete="name"></label>
+      <label><span data-i18n="email">אימייל</span><input id="regEmail" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="phone">טלפון</span><input id="regPhone" type="tel" autocomplete="tel"></label>
+      <label><span data-i18n="password">סיסמה</span><input id="regPass" type="password" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn primary big" type="submit" data-i18n="registerBtn">הרשמה והמשך</button>
+    </form>
+    <button id="ownerBtn" class="btn gold big" type="button" data-i18n="ownerBtn">👑 כניסת בעלים — גישה מלאה (הדגמה)</button>
+    <p id="regStatus" class="status" role="status"></p>
+  </section>
+
+  <section id="capture" class="card">
+    <h2 data-i18n="captureTitle">צילום העין</h2>
+    <div class="side-row" role="radiogroup" aria-label="eye side">
+      <button type="button" class="side-btn active" data-side="right" data-i18n="rightEye">עין ימין</button>
+      <button type="button" class="side-btn" data-side="left" data-i18n="leftEye">עין שמאל</button>
+    </div>
+    <div class="camera-wrap">
+      <video id="video" playsinline muted hidden></video>
+      <div class="eye-guide" aria-hidden="true"></div>
+      <p id="camHint" data-i18n="camHint">מקמו את העין בתוך המסגרת, באור טוב, בלי פלאש ישיר.</p>
+    </div>
+    <div class="btn-row">
+      <button id="camBtn" class="btn primary big" type="button" data-i18n="openCamera">📷 פתיחת מצלמה</button>
+      <button id="shotBtn" class="btn gold big" type="button" hidden data-i18n="takePhoto">צלמו עכשיו</button>
+      <label class="btn ghost big file-label"><span data-i18n="upload">⬆️ העלאת תמונה</span><input id="fileInput" type="file" accept="image/*" hidden></label>
+    </div>
+    <div id="previewWrap" hidden>
+      <h3 data-i18n="previewTitle">העין שלכם — חיתוך ומרכוז אוטומטי</h3>
+      <canvas id="eyeCanvas" width="640" height="640" aria-label="eye preview"></canvas>
+      <label class="zoom-label"><span data-i18n="zoom">הגדלה</span><input id="zoomRange" type="range" min="35" max="100" value="62"></label>
+      <div class="btn-row">
+        <button id="analyzeBtn" class="btn primary big" type="button" data-i18n="analyze">🔍 בדיקה חזותית</button>
+        <button id="retakeBtn" class="btn ghost big" type="button" data-i18n="retake">צילום מחדש</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="card" hidden>
+    <h2 data-i18n="resultsTitle">תוצאות הבדיקה החזותית</h2>
+    <div class="results-grid">
+      <figure><img id="resultPhoto" alt="eye"><figcaption data-i18n="yourPhoto">תמונת העין שלכם</figcaption></figure>
+      <div>
+        <div id="findings"></div>
+        <p class="disclaimer" data-i18n="disclaimer2">הממצאים הם מדדי תמונה על המכשיר (אור, אדמומיות נראית, חדות) — לא אבחון רפואי. לפרשנות רפואית פנו לרופא עיניים.</p>
+        <div class="btn-row">
+          <button id="voiceBtn" class="btn gold big" type="button" data-i18n="listen">🔊 הקשיבו לתוצאות</button>
+          <button id="saveBtn" class="btn primary big" type="button" data-i18n="saveTimeline">💾 שמירה לציר הזמן</button>
+        </div>
+      </div>
+    </div>
+    <div class="assistant">
+      <h3 data-i18n="askTitle">שאלו את EyeScan AI</h3>
+      <div class="chips" id="askChips"></div>
+      <form id="askForm"><input id="askInput" data-i18n-ph="askPh" placeholder="כתבו שאלה…"><button class="btn primary" type="submit" data-i18n="ask">שאלו</button></form>
+      <div id="askAnswer" class="answer" role="status"></div>
+    </div>
+  </section>
+
+  <section id="timeline" class="card">
+    <h2 data-i18n="timelineTitle">השוואה לאורך זמן</h2>
+    <p data-i18n="timelineSub">כל בדיקה נשמרת עם תאריך. בחרו שתי בדיקות להשוואה זו לצד זו. תזכורת חודשית תופיע כאן.</p>
+    <div id="timelineList" class="timeline-list"></div>
+    <div id="compareWrap" class="compare" hidden></div>
+    <button id="notifyBtn" class="btn ghost big" type="button" data-i18n="notify">🔔 הפעלת תזכורת חודשית</button>
+  </section>
+
+  <section id="plans" class="card">
+    <h2 data-i18n="plansTitle">מסלולים והשוואה</h2>
+    <div class="table-wrap"><table id="plansTable">
+      <thead><tr><th data-i18n="feature">יכולת</th><th data-i18n="free">חינם</th><th data-i18n="basic">בסיסי</th><th data-i18n="premium">פרימיום</th><th data-i18n="owner">בעלים</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="pay-note" data-i18n="payNote">💳 תשלום PayPal עדיין לא פעיל — יופעל רק אחרי הגדרת חשבון PayPal עסקי של הבעלים. כרגע אין חיוב אמיתי.</p>
+    <div class="btn-row">
+      <button class="btn paypal big" type="button" data-plan="basic">PayPal · <span data-i18n="basic">בסיסי</span></button>
+      <button class="btn paypal big" type="button" data-plan="premium">PayPal · <span data-i18n="premium">פרימיום</span></button>
+    </div>
+    <p id="payStatus" class="status" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 חיים לוי · EyeScan AI™ · <span data-i18n="rights">כל הזכויות שמורות</span></p>
+  <p data-i18n="footerNote">בדיקה חזותית בלבד — לא אבחון רפואי.</p>
+</footer>
+
+<div id="installSheet" class="sheet" hidden role="dialog" aria-modal="true">
+  <div class="sheet-card">
+    <h3 data-i18n="installTitle">התקנת EyeScan AI</h3>
+    <p data-i18n="installAndroid">אנדרואיד / מחשב: לחצו ״התקנה עכשיו״ או תפריט הדפדפן ← התקנת אפליקציה.</p>
+    <p data-i18n="installIos">אייפון: Safari ← שיתוף ⬆️ ← הוספה למסך הבית.</p>
+    <div class="btn-row">
+      <button id="installNow" class="btn primary big" type="button" data-i18n="installNow">התקנה עכשיו</button>
+      <button id="installClose" class="btn ghost big" type="button" data-i18n="close">סגירה</button>
+    </div>
+  </div>
+</div>
+
+<script src="pwa.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

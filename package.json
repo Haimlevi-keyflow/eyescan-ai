@@ -1,0 +1,1 @@
+{"name":"eyescan-ai","version":"1.0.0","private":true,"description":"EyeScan AI — on-device visual eye check PWA (not medical diagnosis)","scripts":{"start":"node server.js","test":"node test.js"}}

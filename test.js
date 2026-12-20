@@ -1,0 +1,60 @@
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const root = __dirname;
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+
+(async () => {
+  // files
+  for (const f of ["index.html","styles.css","app.js","pwa.js","sw.js","server.js","manifest.webmanifest","lib/eye-analysis.mjs","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","README.md","DISTRIBUTION-PLAN.md"])
+    assert(fs.existsSync(path.join(root, f)), "missing " + f);
+
+  const html = read("index.html"), app = read("app.js");
+  assert(html.includes("העיניים שלך. במבט חדש."), "slogan");
+  assert(html.includes("© 2026 חיים לוי · EyeScan AI™"), "copyright");
+  assert(html.includes("לא אבחון רפואי"), "disclaimer he");
+  assert(app.includes("not a medical diagnosis"), "disclaimer en");
+  assert(!/palm|כף יד/i.test(html + app), "eyes only, no palm");
+  assert(html.includes('getUserMedia') || app.includes("getUserMedia"), "camera");
+  assert(app.includes("speechSynthesis"), "voice");
+  assert(app.includes("PayPal"), "paypal placeholder");
+  assert(app.includes("payNotLive") && app.includes("not connected yet"), "paypal not live honest");
+
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.strictEqual(manifest.display, "standalone");
+  assert(manifest.icons.length >= 4, "icons");
+
+  // i18n parity: he/en blocks have same keys (rough count of quoted keys per block)
+  const heBlock = app.split("he:{")[1].split("},\nen:{")[0];
+  const enBlock = app.split("en:{")[1].split("\n};")[0];
+  const keys = (s) => [...s.matchAll(/(?:^|[,{]\s*)([a-zA-Z][a-zA-Z0-9]*):/g)].map(m => m[1]);
+  assert.deepStrictEqual(keys(heBlock).sort(), keys(enBlock).sort(), "i18n parity");
+
+  // analysis lib
+  const lib = await import("./lib/eye-analysis.mjs");
+  assert.deepStrictEqual(lib.centerCropRect(1000, 500, 0.62), { x: 345, y: 95, width: 310, height: 310 });
+  const w = 40, h = 40, data = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < data.length; i += 4) { data[i] = 230; data[i+1] = 180; data[i+2] = 180; data[i+3] = 255; }
+  const m = lib.analyzePixels(data, w, h);
+  assert(m.redness > 40, "redness detected " + m.redness);
+  assert(m.brightness > 150, "brightness");
+  const white = new Uint8ClampedArray(w * h * 4).fill(240);
+  assert(lib.analyzePixels(white, w, h).redness === 0, "white no redness");
+  assert(lib.reminderDue("2026-01-01T00:00:00Z", "2026-03-01T00:00:00Z") === true);
+  assert(lib.reminderDue("2026-01-01T00:00:00Z", "2026-01-15T00:00:00Z") === false);
+  assert.strictEqual(lib.compareMetrics({redness:10,sharpness:50,brightness:100,lightScore:80},{redness:25,sharpness:40,brightness:110,lightScore:85}).redness, 15);
+
+  // server health
+  process.env.PORT = "3219";
+  const { spawn } = require("child_process");
+  const srv = spawn("node", ["server.js"], { cwd: root });
+  try {
+    await new Promise(r => setTimeout(r, 700));
+    const health = await (await fetch("http://127.0.0.1:3219/healthz")).json();
+    assert(health.ok && health.app === "EyeScan AI");
+    const page = await (await fetch("http://127.0.0.1:3219/")).text();
+    assert(page.includes("EyeScan AI"));
+    const man = await (await fetch("http://127.0.0.1:3219/manifest.webmanifest")).json();
+    assert.strictEqual(man.short_name, "EyeScan AI");
+  } finally { srv.kill(); }
+
+  console.log("EyeScan AI tests: ALL PASS");
+})().catch(e => { console.error(e); process.exit(1); });
