@@ -24,7 +24,7 @@ camDenied:"לא ניתן לפתוח מצלמה. אפשר להעלות תמונה
 reminderDue:"🔔 הגיע הזמן לבדיקת עין חודשית חדשה להשוואה!",nextReminder:"התזכורת החודשית הבאה:",emptyTimeline:"עדיין אין בדיקות שמורות. צלמו עין ושמרו לציר הזמן.",
 light:"אור ותאורה",redness:"אדמומיות נראית",sharp:"חדות תמונה",dark:"אזורים כהים",
 lightGood:"התאורה טובה לבדיקה חזותית.",lightBad:"התאורה חלשה/חזקה מדי — נסו אור יום רך.",redLow:"לא נראית אדמומיות בולטת בתמונה.",redHigh:"נראית אדמומיות בולטת — אם יש כאב/גירוי/שינוי ראייה, פנו לרופא עיניים.",sharpGood:"התמונה חדה וברורה.",sharpBad:"התמונה מטושטשת — קרבו, יצבו וצלמו שוב.",
-compareDiff:"הפרשים (חדש פחות ישן):",selectTwo:"בחרו שתי בדיקות להשוואה."},
+compareDiff:"הפרשים (חדש פחות ישן):",selectTwo:"בחרו שתי בדיקות להשוואה.",privacyLink:"מדיניות פרטיות",termsLink:"תנאי שימוש",deleteData:"🗑️ מחיקת הנתונים שלי מהמכשיר",deleteConfirm:"למחוק מהמכשיר את פרטי ההרשמה וכל תמונות ציר הזמן? אי אפשר לשחזר.",deletedData:"הנתונים נמחקו מהמכשיר ✔"},
 en:{skip:"Skip to content",slogan:"Your eyes. In a new light.",a11y:"Accessibility",install:"📲 Install the app",bigText:"Large text",contrast:"High contrast",motion:"Less motion",
 heroTitle:"Your eyes. In a new light.",eyesCaption:"A pair of eyes — in a new light 👁️👁️",heroSub:"Photograph your eye, get a detailed on-device visual check, and compare over time — month after month.",startScan:"👁️ Start eye check",seePlans:"Compare plans",
 disclaimer:"⚠️ On-device visual check only — not a medical diagnosis and not a substitute for an eye doctor. With pain, vision change or strong redness, see a doctor.",
@@ -45,7 +45,7 @@ camDenied:"Camera unavailable. You can upload a photo instead.",saved:"Saved to 
 reminderDue:"🔔 Time for a new monthly eye check to compare!",nextReminder:"Next monthly reminder:",emptyTimeline:"No saved checks yet. Photograph an eye and save it to the timeline.",
 light:"Light & exposure",redness:"Visible redness",sharp:"Image sharpness",dark:"Dark areas",
 lightGood:"Lighting is good for a visual check.",lightBad:"Lighting is too weak/strong — try soft daylight.",redLow:"No prominent redness visible in the photo.",redHigh:"Prominent redness is visible — with pain/irritation/vision change, see an eye doctor.",sharpGood:"The photo is sharp and clear.",sharpBad:"The photo is blurry — move closer, hold steady, retake.",
-compareDiff:"Differences (new minus old):",selectTwo:"Pick two checks to compare."}
+compareDiff:"Differences (new minus old):",selectTwo:"Pick two checks to compare.",privacyLink:"Privacy policy",termsLink:"Terms of use",deleteData:"🗑️ Delete my on-device data",deleteConfirm:"Delete registration details and all timeline photos from this device? This cannot be undone.",deletedData:"Your data was deleted from this device ✔"}
 };
 
 const PLANS = [
@@ -274,6 +274,17 @@ $("#notifyBtn").onclick = async () => {
     if (p === "granted") new Notification("EyeScan AI™", { body: t("reminderDue") });
   }
   renderReminder();
+};
+
+// Delete on-device data (privacy / store data-deletion requirement for this local demo)
+$("#deleteDataBtn").onclick = () => {
+  if (!confirm(t("deleteConfirm"))) return;
+  localStorage.removeItem("eyescan-user");
+  localStorage.removeItem("eyescan-timeline");
+  selected = []; current = null;
+  $("#results").hidden = true;
+  renderTimeline(); renderReminder();
+  $("#deleteStatus").textContent = t("deletedData");
 };
 
 // Plans + PayPal placeholder (not live)

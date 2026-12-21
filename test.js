@@ -4,7 +4,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
 (async () => {
   // files
-  for (const f of ["index.html","styles.css","app.js","pwa.js","sw.js","server.js","manifest.webmanifest","lib/eye-analysis.mjs","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","README.md","DISTRIBUTION-PLAN.md"])
+  for (const f of ["index.html","styles.css","app.js","pwa.js","sw.js","server.js","manifest.webmanifest","lib/eye-analysis.mjs","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","README.md","DISTRIBUTION-PLAN.md","privacy.html","terms.html","screenshots/01-home-he.png","docs/store/README.md","docs/store/listing-he.md","docs/store/listing-en.md","docs/store/privacy-data-safety.md","docs/store/health-disclaimer.md","docs/store/twa-capacitor.md","docs/store/screenshots-shot-list.md","docs/store/assetlinks.json.example","docs/store/assets/feature-graphic-1024x500.png"])
     assert(fs.existsSync(path.join(root, f)), "missing " + f);
 
   const html = read("index.html"), app = read("app.js");
@@ -70,5 +70,39 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
   assert(css.includes("overflow-x:hidden"),"no horizontal overflow");
   assert(css.includes(".hero{display:flex;flex-direction:column"),"hero stacked eyes on top");
   assert(css.includes("table{min-width:0"),"plans table fits mobile");
+  // PWA install / manifest richness
+  assert.strictEqual(manifest.id, "./");
+  assert(manifest.description.includes("Not a medical diagnosis"), "manifest description disclaimer");
+  assert(manifest.categories.includes("health") && !manifest.categories.includes("medical"), "categories: health not medical");
+  assert(manifest.screenshots.length >= 1 && manifest.screenshots[0].form_factor === "narrow", "manifest screenshot");
+  for (const icon of manifest.icons) assert(fs.existsSync(path.join(root, icon.src)), "icon file " + icon.src);
+  for (const shot of manifest.screenshots) assert(fs.existsSync(path.join(root, shot.src)), "screenshot file " + shot.src);
+  const pngSize = (f) => { const b = fs.readFileSync(path.join(root, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  assert.deepStrictEqual(pngSize("icons/icon-512.png"), [512, 512]);
+  assert.deepStrictEqual(pngSize("icons/icon-maskable-512.png"), [512, 512]);
+  assert.deepStrictEqual(pngSize("icons/apple-touch-icon.png"), [180, 180]);
+  assert.deepStrictEqual(pngSize("screenshots/01-home-he.png"), [412, 915]);
+  assert.deepStrictEqual(pngSize("docs/store/assets/feature-graphic-1024x500.png"), [1024, 500]);
+
+  // Privacy / terms / health disclaimer / delete-data
+  const privacy = read("privacy.html"), terms = read("terms.html");
+  for (const doc of [privacy, terms]) {
+    assert(doc.includes("לא אבחון רפואי") && doc.includes("not a medical diagnosis"), "disclaimer HE+EN in legal page");
+    assert(doc.includes("© 2026") && doc.includes("EyeScan AI"), "copyright in legal page");
+  }
+  assert(privacy.includes("eyescan-timeline") && privacy.includes("אינה נשמרת"), "privacy: local keys + password not stored");
+  assert(terms.includes("אינו מחובר") && terms.includes("not connected"), "terms: payment not connected HE+EN");
+  assert(html.includes('href="privacy.html"') && html.includes('href="terms.html"'), "footer legal links");
+  assert(html.includes('id="deleteDataBtn"') && app.includes('removeItem("eyescan-timeline")'), "delete on-device data");
+  assert(html.includes('id="installStatus"') && pwa.includes("appinstalled") && pwa.includes("display-mode: standalone"), "install feedback + already-installed");
+  const sw = read("sw.js");
+  assert(sw.includes("eyescan-ai-v2") && sw.includes("privacy.html") && sw.includes("icon-maskable-512"), "sw v2 assets");
+
+  // Store docs: honest payment, no diagnosis claims in listings
+  const listingHe = read("docs/store/listing-he.md"), listingEn = read("docs/store/listing-en.md");
+  assert(listingHe.includes("לא אבחון רפואי") && listingEn.includes("not a medical diagnosis"), "listing disclaimers");
+  assert(!/diagnose your eye|we detect|מאבחן מחלות/.test(listingHe + listingEn), "no diagnosis claims");
+  assert(read("docs/store/privacy-data-safety.md").includes("Data Not Collected"), "data safety draft");
+  assert(read("docs/store/twa-capacitor.md").includes("assetlinks"), "twa readiness");
   console.log("EyeScan AI tests: ALL PASS");
 })().catch(e => { console.error(e); process.exit(1); });

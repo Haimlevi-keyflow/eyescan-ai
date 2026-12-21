@@ -9,7 +9,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://haimlevi-keyflow.github.io/eyescan-ai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EyeScan AI™ — העיניים שלך. במבט חדש.">
+<meta property="og:description" content="On-device visual eye check and monthly comparison. Not a medical diagnosis. / בדיקה חזותית על המכשיר — לא אבחון רפואי.">
+<meta property="og:url" content="https://haimlevi-keyflow.github.io/eyescan-ai/">
+<meta property="og:image" content="https://haimlevi-keyflow.github.io/eyescan-ai/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="EyeScan AI">
 <link rel="stylesheet" href="styles.css">
@@ -141,6 +149,8 @@
     <div id="timelineList" class="timeline-list"></div>
     <div id="compareWrap" class="compare" hidden></div>
     <button id="notifyBtn" class="btn ghost big" type="button" data-i18n="notify">🔔 הפעלת תזכורת חודשית</button>
+    <button id="deleteDataBtn" class="btn ghost big" type="button" data-i18n="deleteData">🗑️ מחיקת הנתונים שלי מהמכשיר</button>
+    <p id="deleteStatus" class="status" role="status"></p>
   </section>
 
   <section id="plans" class="card">
@@ -161,6 +171,7 @@
 <footer>
   <p>© 2026 חיים לוי · EyeScan AI™ · <span data-i18n="rights">כל הזכויות שמורות</span></p>
   <p data-i18n="footerNote">בדיקה חזותית בלבד — לא אבחון רפואי.</p>
+  <p><a href="privacy.html" data-i18n="privacyLink">מדיניות פרטיות</a> · <a href="terms.html" data-i18n="termsLink">תנאי שימוש</a></p>
 </footer>
 
 <div id="installSheet" class="sheet" hidden role="dialog" aria-modal="true">
@@ -168,6 +179,7 @@
     <h3 data-i18n="installTitle">התקנת EyeScan AI</h3>
     <p data-i18n="installAndroid">אנדרואיד / מחשב: לחצו ״התקנה עכשיו״ או תפריט הדפדפן ← התקנת אפליקציה.</p>
     <p data-i18n="installIos">אייפון: Safari ← שיתוף ⬆️ ← הוספה למסך הבית.</p>
+    <p id="installStatus" class="status" role="status"></p>
     <div class="btn-row">
       <button id="installNow" class="btn primary big" type="button" data-i18n="installNow">התקנה עכשיו</button>
       <button id="installClose" class="btn ghost big" type="button" data-i18n="close">סגירה</button>
